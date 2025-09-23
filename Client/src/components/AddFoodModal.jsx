@@ -39,14 +39,18 @@ const AddFoodModal = ({ isOpen, onClose }) => {
       description: formData.description,
       price: formData.price,
       like: false,
-      add: false // For cart functionality
+      add: false, // Set to false to identify as custom item for persistence
+      isCustom: true // Additional flag to identify custom items
     };
 
     // Add to selected cuisine
-    setMenu(prevMenu => ({
-      ...prevMenu,
-      [formData.cuisine]: [...prevMenu[formData.cuisine], newFoodItem]
-    }));
+    setMenu(prevMenu => {
+      const currentCuisineItems = prevMenu[formData.cuisine] || [];
+      return {
+        ...prevMenu,
+        [formData.cuisine]: [...currentCuisineItems, newFoodItem]
+      };
+    });
 
     // Reset form and close modal
     setFormData({
@@ -92,11 +96,27 @@ const AddFoodModal = ({ isOpen, onClose }) => {
               className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-orange focus:border-transparent"
               required
             >
-              {cuisines.map((cuisine) => (
-                <option key={cuisine.key} value={cuisine.name.toLowerCase().replace(/\s+/g, '')}>
-                  {cuisine.name}
-                </option>
-              ))}
+              {cuisines.map((cuisine) => {
+                // Map display names to actual menu object keys
+                const getMenuKey = (name) => {
+                  const keyMap = {
+                    "South Indian": "southIndian",
+                    "North Indian": "northIndian",
+                    "Italian": "Italian",
+                    "Japanese": "Japanese",
+                    "American": "American",
+                    "Desserts": "Desserts",
+                    "Ice Cream": "iceCream"
+                  };
+                  return keyMap[name] || name.toLowerCase().replace(/\s+/g, '');
+                };
+
+                return (
+                  <option key={cuisine.key} value={getMenuKey(cuisine.name)}>
+                    {cuisine.name}
+                  </option>
+                );
+              })}
             </select>
           </div>
 

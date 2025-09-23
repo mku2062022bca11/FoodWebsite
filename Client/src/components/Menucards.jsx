@@ -153,6 +153,10 @@ const Menucards = ({ selectedCuisine }) => {
                     src={item.image}
                     alt={item.dish}
                     className="rounded-md lg:h-52 w-60 h-40 lg:w-72"
+                    onError={(e) => {
+                      e.target.src = "https://via.placeholder.com/300x200?text=Image+Not+Available";
+                    }}
+                    loading="lazy"
                   />
                   <span
                     onClick={() => handleFav(updatedCuisine, itemIndex)}
