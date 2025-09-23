@@ -1,0 +1,75 @@
+@import url('https://fonts.googleapis.com/css2?family=Acme&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Rubik+Wet+Paint&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+
+    @keyframes scale {
+        0% {
+            transform: scale(10%);
+            opacity: .5;
+        }
+
+        100% {
+            transform: scale(100%);
+            opacity: 1;
+        }
+    }
+
+    .scale {
+        animation: scale 2s;
+    }
+
+    .scale-2 {
+        animation: scale 1s ease-in-out;
+    }
+
+    @keyframes translateLeft {
+        0% {
+            transform: translateX(50%);
+        }
+
+        100% {
+            transform: translateX(0%);
+        }
+    }
+
+    .translateLeft {
+        animation: translateLeft 1s ease-in-out;
+    }
+
+    @keyframes translateRight {
+        0% {
+            transform: translateX(-50%);
+        }
+
+        100% {
+            transform: translateX(0%);
+        }
+    }
+
+    .translateRight {
+        animation: translateRight 1s ease-in-out;
+    }
+
+    .shadow{
+        box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.1), -2px -2px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    @keyframes loading {
+        0%{
+            width:0% ;
+        }
+
+        100%{
+            width: 100%;
+        }
+    }
+
+    .loading{
+        animation: loading 3s linear forwards;
+    }
+
+}

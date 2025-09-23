@@ -1,0 +1,39 @@
+/* cartitems.css */
+.cart-container {
+  font-family: Arial, sans-serif;
+  max-width: 640px;
+  margin: 0.5rem auto;
+  padding: 0 0.75rem;
+}
+
+.cart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cart-header h1 {
+  font-weight: 600;
+}
+
+.cart-subtitle {
+  font-size: 0.875rem;
+  color: #555;
+}
+
+.cart-grid {
+  display: none;
+}
+
+.cart-grid h5 {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+@media (min-width: 768px) {
+  .cart-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.5rem;
+  }
+}

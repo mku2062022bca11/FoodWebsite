@@ -1,0 +1,81 @@
+CartItem.css
+
+/* Main container */
+.cart-section {
+  max-width: 800px;
+  margin: 1rem auto;
+  padding: 1rem;
+  font-family: Arial, sans-serif;
+}
+
+/* Heading */
+.cart-section h1 {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+}
+
+/* Empty cart message */
+.cart-empty {
+  text-align: center;
+  font-size: 1rem;
+  color: #888;
+}
+
+/* Individual cart item container */
+.cart-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 0.75rem;
+  border-bottom: 1px solid #eee;
+}
+
+/* Product image */
+.cart-item img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+/* Product details */
+.cart-details {
+  flex: 1;
+}
+
+.cart-details h2 {
+  font-size: 1rem;
+  font-weight: bold;
+  margin: 0;
+}
+
+.cart-details p {
+  font-size: 0.875rem;
+  color: #555;
+  margin-top: 0.25rem;
+}
+
+.cart-total {
+  margin-top: 20px;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.cart-payment {
+  margin-top: 15px;
+}
+
+.payment-btn {
+  padding: 10px 20px;
+  background-color: orange;
+  border: none;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.payment-btn:hover {
+  background-color: darkorange;
+}
